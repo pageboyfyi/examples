@@ -1,0 +1,27 @@
+name: Pageboy example
+on:
+  workflow_dispatch:
+    inputs:
+      send:
+        description: Send a real page after the job succeeds
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  example:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the Python example
+        run: python3 -m py_compile page.py
+      - name: Preview
+        if: ${{ !inputs.send }}
+        run: sh page.sh
+      - name: Notify
+        if: ${{ inputs.send }}
+        env:
+          PAGEBOY_KEY: ${{ secrets.PAGEBOY_KEY }}
+        run: sh page.sh --send
