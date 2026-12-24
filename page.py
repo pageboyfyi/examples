@@ -16,9 +16,13 @@ def notify(message):
     if not key:
         raise SystemExit("Configure PAGEBOY_KEY first")
     request = urllib.request.Request(
-        "https://pageboy.fyi/v1/pages",
+        "https://api.pageboy.fyi/v1/pages",
         data=json.dumps({"message": message}).encode(),
-        headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
+        headers={
+            "Authorization": "Bearer " + key,
+            "User-Agent": "Pageboy-Examples/1.0",
+            "Content-Type": "application/json",
+        },
     )
     try:
         with urllib.request.build_opener(NoRedirect).open(request, timeout=15) as response:

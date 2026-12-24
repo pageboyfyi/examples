@@ -52,3 +52,5 @@ The recipes include their own dry-run instructions. Some run real tasks even wit
 Provider acceptance does not confirm receipt. Partial means some devices failed. Never replay an uncertain send automatically. For 401 check the source key, for 409 connect a browser, and for 429 respect Retry-After before sending a new event. Keep secrets and private logs out of chat, commits and notifications.
 
 [API responses](https://pageboy.fyi/docs) · [MIT license](LICENSE)
+
+Pageboy is made by [Four Boston](https://fourboston.com).

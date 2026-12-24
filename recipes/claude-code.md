@@ -55,9 +55,10 @@ def page(message):
         return
     try:
         request = urllib.request.Request(
-            "https://pageboy.fyi/v1/pages",
+            "https://api.pageboy.fyi/v1/pages",
             data=message.encode(),
             headers={"Authorization": "Bearer " + key,
+                     "User-Agent": "Pageboy-Examples/1.0",
                      "Content-Type": "text/plain"})
         with urllib.request.build_opener(NoRedirect).open(request, timeout=10) as r:
             print(json.load(r)["status"], file=sys.stderr)

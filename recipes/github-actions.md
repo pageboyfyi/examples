@@ -42,7 +42,7 @@ Append this list item under steps in a trusted Linux test job. Run once with pas
     : "${PAGEBOY_KEY:?Configure the Actions secret}"
     printf 'Authorization: Bearer %s\n' "$PAGEBOY_KEY" |
       curl -q -sS --fail --max-time 10 -H @- \
-        --data-raw "$message" https://pageboy.fyi/v1/pages
+        --data-raw "$message" https://api.pageboy.fyi/v1/pages
 ```
 
 ## Troubleshooting
