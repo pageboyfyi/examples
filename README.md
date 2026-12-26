@@ -64,3 +64,7 @@ Provider acceptance does not confirm receipt. Partial means some devices failed.
 [API responses](https://pagebeep.fyi/docs) · [MIT license](LICENSE)
 
 Pagebeep is made by [Four Boston](https://fourboston.com).
+
+## Schedule a reminder
+
+[Schedule a weekly report reminder](recipes/reminders.md) using a source key and curl. It runs on Pagebeep even when your computer is offline. Use a separate source per integration. A reminder belongs to the source that created it.
