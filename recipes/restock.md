@@ -8,7 +8,7 @@ Example notification: Green jacket, size M, back in stock.
 
 ## Prompt
 
-Dry run only. Do not enable live sending. Use a permitted product feed to watch the green jacket in size M. Establish a baseline, page me only on restock and wait for another sellout before alerting again. Follow https://pagebeep.fyi/cookbook/restock.md. Never print credentials or retry uncertain sends.
+Dry run only. Do not enable live sending. Use a permitted product feed to watch the green jacket in size M. Establish a baseline, beep me only on restock and wait for another sellout before alerting again. Follow https://pagebeep.fyi/cookbook/restock.md. Never print credentials or retry uncertain sends.
 
 ## Setup
 
@@ -25,7 +25,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *args):
         return None
 
-def page(message):
+def beep(message):
     if os.getenv("PAGEBEEP_SEND") != "yes":
         print("Dry run:", message, file=sys.stderr)
         return
@@ -35,7 +35,7 @@ def page(message):
         return
     try:
         request = urllib.request.Request(
-            "https://api.pagebeep.fyi/v1/pages",
+            "https://api.pagebeep.fyi/v2/beeps",
             data=message.encode(),
             headers={"Authorization": "Bearer " + key,
                      "User-Agent": "Pagebeep-Examples/1.0",
@@ -57,7 +57,7 @@ before = json.loads(state.read_text()) if state.exists() else None
 # Save first so an uncertain send is never automatically repeated.
 state.write_text(json.dumps(available))
 if before is False and available:
-    page("Green jacket, size M, back in stock.")
+    beep("Green jacket, size M, back in stock.")
 ```
 
 ## Troubleshooting

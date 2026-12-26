@@ -16,7 +16,7 @@ def notify(message):
     if not key:
         raise SystemExit("Configure PAGEBEEP_KEY first")
     request = urllib.request.Request(
-        "https://api.pagebeep.fyi/v1/pages",
+        "https://api.pagebeep.fyi/v2/beeps",
         data=json.dumps({"message": message}).encode(),
         headers={
             "Authorization": "Bearer " + key,

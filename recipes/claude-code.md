@@ -1,4 +1,4 @@
-# How can Claude Code page me for a permission decision?
+# How can Claude Code beep me for a permission decision?
 
 Public beta · Hosted sending requires a Pagebeep account. Keep PAGEBEEP_SEND unset for a dry run.
 
@@ -45,7 +45,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *args):
         return None
 
-def page(message):
+def beep(message):
     if os.getenv("PAGEBEEP_SEND") != "yes":
         print("Dry run:", message, file=sys.stderr)
         return
@@ -55,7 +55,7 @@ def page(message):
         return
     try:
         request = urllib.request.Request(
-            "https://api.pagebeep.fyi/v1/pages",
+            "https://api.pagebeep.fyi/v2/beeps",
             data=message.encode(),
             headers={"Authorization": "Bearer " + key,
                      "User-Agent": "Pagebeep-Examples/1.0",
@@ -68,7 +68,7 @@ def page(message):
         print("Send unconfirmed. Check before retrying.", file=sys.stderr)
 
 if json.load(sys.stdin).get("hook_event_name") == "PermissionRequest":
-    page("Claude Code needs your permission.")
+    beep("Claude Code needs your permission.")
 ```
 
 ## Troubleshooting

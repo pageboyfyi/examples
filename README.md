@@ -27,11 +27,11 @@ python3 page.py
 
 Both print `Dry run. Would send: Job finished.` without reading a key or making a network request.
 
-## Send one live page
+## Send one live Beep
 
 1. In [Settings](https://app.pagebeep.fyi/settings), enable browser notifications and confirm the connection.
 2. In [Sources](https://app.pagebeep.fyi/sources), create an API key for the job. Inject it as `PAGEBEEP_KEY` through a secret manager.
-3. Choose one command. It sends a page to every connected device on your account.
+3. Choose one command. It sends a Beep to every connected device on your account.
 
 ```sh
 sh page.sh --send
@@ -39,7 +39,7 @@ sh page.sh --send
 python3 page.py --send
 ```
 
-For example, run `python3 -m unittest && sh page.sh --send` to page only on success. To stop, remove the send step. Revoke the source to disable the key.
+For example, run `python3 -m unittest && sh page.sh --send` to beep only on success. To stop, remove the send step. Revoke the source to disable the key.
 
 ## GitHub Actions
 

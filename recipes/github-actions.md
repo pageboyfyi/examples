@@ -21,7 +21,7 @@ Append this list item under steps in a trusted Linux test job. Run once with pas
 ## Example
 
 ```yaml
-- name: Page the test result
+- name: Send the test result
   if: ${{ success() || failure() }}
   continue-on-error: true
   shell: bash
@@ -42,11 +42,11 @@ Append this list item under steps in a trusted Linux test job. Run once with pas
     : "${PAGEBEEP_KEY:?Configure the Actions secret}"
     printf 'Authorization: Bearer %s\n' "$PAGEBEEP_KEY" |
       curl -q -sS --fail --max-time 10 -H @- \
-        --data-raw "$message" https://api.pagebeep.fyi/v1/pages
+        --data-raw "$message" https://api.pagebeep.fyi/v2/beeps
 ```
 
 ## Troubleshooting
 
-Forked pull requests may lack secrets. Keep secrets away from untrusted code. Each matrix job runs its own step, so use one summary job if you want one page. HTTP 401 means check the source key. For 409, connect a device. Provider acceptance does not confirm receipt.
+Forked pull requests may lack secrets. Keep secrets away from untrusted code. Each matrix job runs its own step, so use one summary job if you want one Beep. HTTP 401 means check the source key. For 409, connect a device. Provider acceptance does not confirm receipt.
 
 [Cookbook](https://pagebeep.fyi/cookbook.md) · [API guide](https://pagebeep.fyi/docs.md)

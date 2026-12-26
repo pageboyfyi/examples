@@ -27,7 +27,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *args):
         return None
 
-def page(message):
+def beep(message):
     if os.getenv("PAGEBEEP_SEND") != "yes":
         print("Dry run:", message, file=sys.stderr)
         return
@@ -37,7 +37,7 @@ def page(message):
         return
     try:
         request = urllib.request.Request(
-            "https://api.pagebeep.fyi/v1/pages",
+            "https://api.pagebeep.fyi/v2/beeps",
             data=message.encode(),
             headers={"Authorization": "Bearer " + key,
                      "User-Agent": "Pagebeep-Examples/1.0",
@@ -55,7 +55,7 @@ if len(sys.argv) < 2:
 env = os.environ.copy()
 env.pop("PAGEBEEP_KEY", None)
 result = subprocess.run(sys.argv[1:], env=env)
-page("Codex finished. Review the result." if result.returncode == 0
+beep("Codex finished. Review the result." if result.returncode == 0
      else "Codex exited with an error.")
 sys.exit(result.returncode)
 ```

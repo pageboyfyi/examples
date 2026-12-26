@@ -7,4 +7,4 @@ fi
 [ "$#" -eq 1 ] && [ "$1" = --send ] || exit 2
 : "${PAGEBEEP_KEY:?Configure PAGEBEEP_KEY first}"
 printf 'Authorization: Bearer %s\n' "$PAGEBEEP_KEY" |
-  curl -q -sS --fail --max-time 15 -H @- --data-raw 'Job finished.' https://api.pagebeep.fyi/v1/pages
+  curl -q -sS --fail --max-time 15 -H @- --data-raw 'Job finished.' https://api.pagebeep.fyi/v2/beeps

@@ -2,13 +2,13 @@
 
 Public beta · Hosted sending requires a Pagebeep account. Keep PAGEBEEP_SEND unset for a dry run.
 
-Your scheduler runs this wrapper around the backup command. Python sends a page only for a nonzero exit and preserves the result.
+Your scheduler runs this wrapper around the backup command. Python sends a Beep only for a nonzero exit and preserves the result.
 
 Example notification: Backup failed. Check the job log.
 
 ## Prompt
 
-Dry run only. Do not enable live sending. Wrap my existing backup command. Page me only on failure, preserve its exit code and keep file names and logs private. Follow https://pagebeep.fyi/cookbook/backup.md. Never print credentials or retry uncertain sends.
+Dry run only. Do not enable live sending. Wrap my existing backup command. Beep me only on failure, preserve its exit code and keep file names and logs private. Follow https://pagebeep.fyi/cookbook/backup.md. Never print credentials or retry uncertain sends.
 
 ## Setup
 
@@ -25,7 +25,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *args):
         return None
 
-def page(message):
+def beep(message):
     if os.getenv("PAGEBEEP_SEND") != "yes":
         print("Dry run:", message, file=sys.stderr)
         return
@@ -35,7 +35,7 @@ def page(message):
         return
     try:
         request = urllib.request.Request(
-            "https://api.pagebeep.fyi/v1/pages",
+            "https://api.pagebeep.fyi/v2/beeps",
             data=message.encode(),
             headers={"Authorization": "Bearer " + key,
                      "User-Agent": "Pagebeep-Examples/1.0",
@@ -55,10 +55,10 @@ env.pop("PAGEBEEP_KEY", None)
 try:
     result = subprocess.run(sys.argv[1:], env=env)
 except OSError:
-    page("Backup could not start.")
+    beep("Backup could not start.")
     sys.exit(1)
 if result.returncode:
-    page("Backup failed. Check the job log.")
+    beep("Backup failed. Check the job log.")
 sys.exit(result.returncode)
 ```
 

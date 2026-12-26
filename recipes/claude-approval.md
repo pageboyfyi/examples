@@ -42,7 +42,7 @@ Save the Python below as ~/.claude/pagebeep.py. Merge this entry into your user 
 """Pagebeep decisions. No dependencies beyond Python 3."""
 import argparse, json, os, re, sys, time, urllib.request
 
-BASE = "https://api.pagebeep.fyi/v1/pages"
+BASE = "https://api.pagebeep.fyi/v2/beeps"
 
 class NoRedirect(urllib.request.HTTPRedirectHandler):
     def redirect_request(self, *args):
@@ -64,9 +64,9 @@ def ask(message, title, seconds):
         "actions": [{"id": "allow", "label": "Allow", "confirm": True},
                     {"id": "deny", "label": "Deny"}]
     }).encode())
-    if created.get("status") != "pending" or not re.fullmatch("[0-9a-f]{32}", created["page_id"]):
+    if created.get("status") != "pending" or not re.fullmatch("[0-9a-f]{32}", created["beep_id"]):
         return False
-    path = "/" + created["page_id"]
+    path = "/" + created["beep_id"]
     finished = False
     try:
         while time.monotonic() < deadline:
