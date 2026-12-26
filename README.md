@@ -1,15 +1,25 @@
-# Pageboy examples
+# Pagebeep examples
 
-Send a browser notification when a command finishes or an automation needs attention. Try the examples locally without an account. Hosted sending is in **private beta**.
+Send a browser notification when a command finishes or an automation needs attention. Try the examples locally without an account. Hosted sending is in **public beta**.
 
-[Join the waitlist](https://getpageboy.com/) · [API guide](https://pageboy.fyi/docs) · [Agent skill](https://github.com/pageboyfyi/skills)
+[Create an account](https://app.pagebeep.fyi/signup) · [API guide](https://pagebeep.fyi/docs) · [Agent skill](https://github.com/pagebeep/skills)
+
+## Wait for an approval
+
+This repository includes a dependency-free Python 3 wrapper. Create a dedicated interactive API source and provide PAGEBEEP_KEY privately. Unlike the one-way examples, the ask command sends immediately.
+
+```sh
+./pagebeep ask "Deploy build 42?" --allow --deny --expires-in 300
+```
+
+Only an explicit Allow returns exit status 0. On timeout, cancellation, denial or communication failure, stop the job. The same script supports the [Claude Code permission hook](recipes/claude-approval.md).
 
 ## Preview a notification
 
 With Git, curl and Python 3 installed, run either example from this checkout.
 
 ```sh
-git clone https://github.com/pageboyfyi/examples.git
+git clone https://github.com/pagebeep/examples.git
 cd examples
 sh page.sh
 python3 page.py
@@ -19,8 +29,8 @@ Both print `Dry run. Would send: Job finished.` without reading a key or making 
 
 ## Send one live page
 
-1. In [Settings](https://pageboy.fyi/settings), enable browser notifications and confirm the connection.
-2. In [Sources](https://pageboy.fyi/sources), create an API key for the job. Inject it as `PAGEBOY_KEY` through a secret manager.
+1. In [Settings](https://app.pagebeep.fyi/settings), enable browser notifications and confirm the connection.
+2. In [Sources](https://app.pagebeep.fyi/sources), create an API key for the job. Inject it as `PAGEBEEP_KEY` through a secret manager.
 3. Choose one command. It sends a page to every connected device on your account.
 
 ```sh
@@ -33,7 +43,7 @@ For example, run `python3 -m unittest && sh page.sh --send` to page only on succ
 
 ## GitHub Actions
 
-Copy [the manual workflow](.github/workflows/pageboy.yml) and both scripts into a trusted repository with the same paths. Run **Pageboy example** from Actions with Send unchecked. For a live test, add the repository Actions secret `PAGEBOY_KEY` and check Send on a trusted branch. Disable the workflow to stop it.
+Copy [the manual workflow](.github/workflows/pagebeep.yml) and both scripts into a trusted repository with the same paths. Run **Pagebeep example** from Actions with Send unchecked. For a live test, add the repository Actions secret `PAGEBEEP_KEY` and check Send on a trusted branch. Disable the workflow to stop it.
 
 ## Recipes
 
@@ -51,6 +61,6 @@ The recipes include their own dry-run instructions. Some run real tasks even wit
 
 Provider acceptance does not confirm receipt. Partial means some devices failed. Never replay an uncertain send automatically. For 401 check the source key, for 409 connect a browser, and for 429 respect Retry-After before sending a new event. Keep secrets and private logs out of chat, commits and notifications.
 
-[API responses](https://pageboy.fyi/docs) · [MIT license](LICENSE)
+[API responses](https://pagebeep.fyi/docs) · [MIT license](LICENSE)
 
-Pageboy is made by [Four Boston](https://fourboston.com).
+Pagebeep is made by [Four Boston](https://fourboston.com).

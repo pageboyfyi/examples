@@ -5,6 +5,6 @@ if [ "$#" -eq 0 ]; then
   exit 0
 fi
 [ "$#" -eq 1 ] && [ "$1" = --send ] || exit 2
-: "${PAGEBOY_KEY:?Configure PAGEBOY_KEY first}"
-printf 'Authorization: Bearer %s\n' "$PAGEBOY_KEY" |
-  curl -q -sS --fail --max-time 15 -H @- --data-raw 'Job finished.' https://api.pageboy.fyi/v1/pages
+: "${PAGEBEEP_KEY:?Configure PAGEBEEP_KEY first}"
+printf 'Authorization: Bearer %s\n' "$PAGEBEEP_KEY" |
+  curl -q -sS --fail --max-time 15 -H @- --data-raw 'Job finished.' https://api.pagebeep.fyi/v1/pages

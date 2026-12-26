@@ -1,4 +1,4 @@
-name: Pageboy example
+name: Pagebeep example
 on:
   workflow_dispatch:
     inputs:
@@ -23,5 +23,5 @@ jobs:
       - name: Notify
         if: ${{ inputs.send }}
         env:
-          PAGEBOY_KEY: ${{ secrets.PAGEBOY_KEY }}
+          PAGEBEEP_KEY: ${{ secrets.PAGEBEEP_KEY }}
         run: sh page.sh --send
